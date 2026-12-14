@@ -2,7 +2,7 @@
 <module>
     <name>ripost</name>
     <displayName><![CDATA[Ripost]]></displayName>
-    <version><![CDATA[1.4.1]]></version>
+    <version><![CDATA[1.4.2]]></version>
     <description><![CDATA[Maintenance de votre boutique par l'agent IA Tanguy : inventaire, remontée d'erreurs, snapshots et correctifs avec sauvegarde automatique.]]></description>
     <author><![CDATA[Ripost]]></author>
     <tab><![CDATA[administration]]></tab>

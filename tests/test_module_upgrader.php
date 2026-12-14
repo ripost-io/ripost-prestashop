@@ -59,5 +59,26 @@ $module = new Module();
 RipostModuleUpgrader::prepareForUpgrade($module, null);
 check('module absent de la base : laissé tel quel', $module->installed === null && $module->database_version === null);
 
+// Purge des anciennes sauvegardes : on garde les 3 plus récentes, tous modules confondus
+$work = sys_get_temp_dir() . '/ripost_upgrader_' . getmypid();
+$names = ['backup_ripost_1789198209', 'backup_ripost_1789201809', 'backup_ripost_2fa_1789390810',
+    'backup_ripost_1796290212', 'backup_ripost_1796425210', 'autre_dossier', 'backup_sans_date'];
+foreach ($names as $dir) {
+    mkdir($work . '/' . $dir . '/classes', 0777, true);
+    file_put_contents($work . '/' . $dir . '/classes/x.php', '<?php');
+}
+file_put_contents($work . '/backup_fichier_1', '');
+$removed = RipostModuleUpgrader::purgeBackups($work);
+$left = array_map('basename', glob($work . '/*'));
+sort($left);
+check('purge : 2 sauvegardes supprimées', $removed === 2, (string) $removed);
+check('purge : les 3 plus récentes et le reste du dossier conservés', $left === [
+    'autre_dossier', 'backup_ripost_2fa_1789390810', 'backup_ripost_1796290212',
+    'backup_ripost_1796425210', 'backup_fichier_1', 'backup_sans_date',
+], implode(', ', $left));
+check('purge : rien à faire une seconde fois', RipostModuleUpgrader::purgeBackups($work) === 0);
+check('purge : dossier absent toléré', RipostModuleUpgrader::purgeBackups($work . '/absent') === 0);
+exec('rm -rf ' . escapeshellarg($work));
+
 echo $failures === 0 ? "\nTous les tests passent.\n" : "\n{$failures} échec(s).\n";
 exit($failures === 0 ? 0 : 1);
