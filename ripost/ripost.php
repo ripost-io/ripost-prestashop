@@ -37,7 +37,7 @@ require_once __DIR__ . '/classes/RipostRestore.php';
 
 class Ripost extends Module
 {
-    const MODULE_VERSION = '1.4.2';
+    const MODULE_VERSION = '1.4.3';
 
     const CONF_API_KEY = 'RIPOST_API_KEY';
     const CONF_CALLBACK_SECRET = 'RIPOST_CALLBACK_SECRET';
